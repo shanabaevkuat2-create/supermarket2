@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Супермаркет</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+header {
+    background: #27ae60;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.cart {
+    background: white;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+button {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-box {
+    position: fixed;
+    right: 20px;
+    top: 80px;
+    width: 250px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛒 Супермаркет</h2>
+    <nav>
+        <a href="#">Басты бет</a>
+        <a href="#">Өнімдер</a>
+        <a href="#">Байланыс</a>
+    </nav>
+    <div class="cart">Себет: <span id="count">0</span></div>
+</header>
+
+<div class="container">
+    <h2>Өнімдер</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <h3>Сүт</h3>
+            <p>400 тг</p>
+            <button onclick="addToCart('Сүт')">Себетке қосу</button>
+        </div>
+
+        <div class="product">
+            <h3>Нан</h3>
+            <p>200 тг</p>
+            <button onclick="addToCart('Нан')">Себетке қосу</button>
+        </div>
+
+        <div class="product">
+            <h3>Алма</h3>
+            <p>600 тг</p>
+            <button onclick="addToCart('Алма')">Себетке қосу</button>
+        </div>
+
+        <div class="product">
+            <h3>Шоколад</h3>
+            <p>800 тг</p>
+            <button onclick="addToCart('Шоколад')">Себетке қосу</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="cart-box">
+    <h3>Себет</h3>
+    <ul id="cart-items"></ul>
+</div>
+
+<script>
+let count = 0;
+
+function addToCart(product) {
+    count++;
+    document.getElementById('count').innerText = count;
+
+    let li = document.createElement('li');
+    li.innerText = product;
+    document.getElementById('cart-items').appendChild(li);
+}
+</script>
+
+</body>
+</html>
